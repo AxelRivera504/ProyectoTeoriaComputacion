@@ -133,7 +133,8 @@ def procesar(frame):
         cv2.rectangle(frame, (x, y), (x + ancho, y + alto), color, 2)
         cv2.putText(
             frame,
-            nombre,
+            # La distancia ayuda a calibrar UMBRAL_EIGENFACES.
+            f"{nombre} ({distancia:.0f})",
             (x, max(y - 10, 20)),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.7,

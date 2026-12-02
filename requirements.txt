@@ -1,0 +1,4 @@
+# No instalar opencv-python a la vez: choca con opencv-contrib-python
+# (cv2.face, necesario para Eigenfaces, solo viene en la versión contrib).
+opencv-contrib-python
+numpy

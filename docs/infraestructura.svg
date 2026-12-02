@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/>
+    </marker>
+    <style>
+      .titulo{font-size:22px;font-weight:700;fill:#1f2933}
+      .sub{font-size:13px;fill:#52606d}
+      .h{font-size:14px;font-weight:700;fill:#1f2933}
+      .s{font-size:12px;fill:#52606d}
+      .c{font-family:Consolas,'Courier New',monospace;font-size:11px;fill:#3e4c59}
+      .cf{font-family:Consolas,'Courier New',monospace;font-size:12px;fill:#1f2933}
+      .cb{font-family:Consolas,'Courier New',monospace;font-size:13px;font-weight:700;fill:#1f2933}
+      .caja{fill:#ffffff;stroke:#7b8794;stroke-width:1.5}
+      .grupo{fill:#f0f4f8;stroke:#9aa5b1;stroke-width:1.5;stroke-dasharray:6 4}
+      .linea{stroke:#3e4c59;stroke-width:2;fill:none}
+      .punteada{stroke:#3e4c59;stroke-width:2;fill:none;stroke-dasharray:5 4}
+    </style>
+  </defs>
+
+  <rect width="1100" height="620" fill="#ffffff"/>
+
+  <text class="titulo" x="30" y="40">Infraestructura del sistema</text>
+  <text class="sub" x="30" y="62">Cómo viaja la información desde la webcam hasta los focos</text>
+
+  <!-- Webcam -->
+  <rect class="caja" x="30" y="150" width="120" height="70" rx="8"/>
+  <text class="h" x="90" y="180" text-anchor="middle">Webcam</text>
+  <text class="s" x="90" y="200" text-anchor="middle">cámara USB</text>
+  <line class="linea" x1="150" y1="185" x2="198" y2="185" marker-end="url(#punta)"/>
+
+  <!-- PC -->
+  <rect class="grupo" x="180" y="90" width="500" height="425" rx="12"/>
+  <text class="h" x="200" y="116">PC (Windows) · Python</text>
+
+  <rect class="caja" x="200" y="130" width="280" height="75" rx="8"/>
+  <text class="cb" x="215" y="154">main.py</text>
+  <text class="s" x="215" y="174">lee la webcam y llama a los detectores</text>
+  <text class="c" x="215" y="192">calcular_leds(modo) + Estabilizador</text>
+
+  <line class="linea" x1="480" y1="167" x2="498" y2="167" marker-end="url(#punta)"/>
+
+  <rect class="caja" x="500" y="130" width="165" height="75" rx="8"/>
+  <text class="cb" x="510" y="154">comunicacion_http.py</text>
+  <text class="s" x="510" y="174">hilo en segundo plano</text>
+  <text class="s" x="510" y="192">envía si cambia o c/2 s</text>
+
+  <!-- Detectores -->
+  <text class="s" x="230" y="225">fotograma ↓ · variables ↑</text>
+  <line class="linea" x1="218" y1="205" x2="218" y2="375"/>
+  <line class="linea" x1="218" y1="259" x2="238" y2="259" marker-end="url(#punta)"/>
+  <line class="linea" x1="218" y1="317" x2="238" y2="317" marker-end="url(#punta)"/>
+  <line class="linea" x1="218" y1="375" x2="238" y2="375" marker-end="url(#punta)"/>
+
+  <rect class="caja" x="240" y="235" width="425" height="48" rx="8"/>
+  <text class="cb" x="255" y="255">deteccion_colores.py</text>
+  <text class="c" x="255" y="273">AzulOn · RojoOn · VerdeOn · AmarilloOn</text>
+
+  <rect class="caja" x="240" y="293" width="425" height="48" rx="8"/>
+  <text class="cb" x="255" y="313">deteccion_figuras.py</text>
+  <text class="c" x="255" y="331">trianguloOn · cuadradoOn · circuloOn · HexagonoOn</text>
+
+  <rect class="caja" x="240" y="351" width="425" height="48" rx="8"/>
+  <text class="cb" x="255" y="371">reconocimiento_facial.py</text>
+  <text class="c" x="255" y="389">Conocido · Desconocido   (Haar Cascade + Eigenfaces)</text>
+
+  <!-- Modelo de rostros -->
+  <rect class="caja" x="240" y="425" width="200" height="66" rx="8"/>
+  <text class="cb" x="255" y="449">entrenar_rostros.py</text>
+  <text class="s" x="255" y="469">capturar y entrenar</text>
+  <text class="s" x="255" y="485">(una vez por persona)</text>
+
+  <line class="linea" x1="440" y1="458" x2="463" y2="458" marker-end="url(#punta)"/>
+
+  <rect class="caja" x="465" y="425" width="200" height="66" rx="8"/>
+  <text class="cb" x="480" y="449">modelos/</text>
+  <text class="c" x="480" y="467">modelo.xml · personas.json</text>
+  <text class="s" x="480" y="484">+ detector Haar Cascade</text>
+
+  <line class="punteada" x1="565" y1="425" x2="565" y2="401" marker-end="url(#punta)"/>
+  <text class="s" x="573" y="417">carga</text>
+
+  <!-- Red -->
+  <line class="linea" x1="665" y1="167" x2="703" y2="167" marker-end="url(#punta)"/>
+  <text class="s" x="684" y="158" text-anchor="middle">HTTP</text>
+
+  <rect class="caja" x="705" y="130" width="140" height="75" rx="8"/>
+  <text class="h" x="775" y="158" text-anchor="middle">Red WiFi</text>
+  <text class="s" x="775" y="178" text-anchor="middle">2.4 GHz</text>
+  <text class="s" x="775" y="195" text-anchor="middle">hotspot del celular</text>
+
+  <line class="linea" x1="845" y1="155" x2="903" y2="155" marker-end="url(#punta)"/>
+  <text class="s" x="874" y="147" text-anchor="middle">petición</text>
+  <line class="linea" x1="903" y1="182" x2="847" y2="182" marker-end="url(#punta)"/>
+  <text class="s" x="874" y="198" text-anchor="middle">JSON</text>
+
+  <!-- Celular -->
+  <rect class="caja" x="705" y="275" width="140" height="60" rx="8"/>
+  <text class="h" x="775" y="300" text-anchor="middle">Celular o PC</text>
+  <text class="s" x="775" y="320" text-anchor="middle">navegador: http://IP</text>
+  <line class="punteada" x1="775" y1="275" x2="775" y2="207" marker-end="url(#punta)"/>
+  <text class="s" x="783" y="245">prueba manual</text>
+
+  <!-- Arduino -->
+  <rect x="905" y="110" width="170" height="115" rx="8" fill="#e6f4f5" stroke="#00878f" stroke-width="2"/>
+  <text class="h" x="990" y="138" text-anchor="middle">Arduino UNO R4 WiFi</text>
+  <text class="c" x="990" y="158" text-anchor="middle">control_leds.ino</text>
+  <text class="s" x="990" y="178" text-anchor="middle">servidor HTTP (puerto 80)</text>
+  <text class="s" x="990" y="196" text-anchor="middle">IP en el Monitor Serie</text>
+
+  <line class="linea" x1="990" y1="225" x2="990" y2="273" marker-end="url(#punta)"/>
+  <text class="s" x="998" y="253">pines A0–A3</text>
+
+  <!-- Relés -->
+  <rect class="caja" x="905" y="275" width="170" height="60" rx="8"/>
+  <text class="h" x="990" y="300" text-anchor="middle">Módulo de relés</text>
+  <text class="s" x="990" y="320" text-anchor="middle">4 de 8 canales en uso</text>
+
+  <line class="linea" x1="990" y1="335" x2="990" y2="383" marker-end="url(#punta)"/>
+
+  <!-- Focos -->
+  <rect class="caja" x="905" y="385" width="170" height="80" rx="8"/>
+  <text class="h" x="990" y="408" text-anchor="middle">Focos piloto</text>
+  <circle cx="935" cy="440" r="11" fill="#1e6fd9" stroke="#1f2933" stroke-width="1.5"/>
+  <circle cx="970" cy="440" r="11" fill="#d62828" stroke="#1f2933" stroke-width="1.5"/>
+  <circle cx="1005" cy="440" r="11" fill="#2a9d4b" stroke="#1f2933" stroke-width="1.5"/>
+  <circle cx="1040" cy="440" r="11" fill="#e9b10a" stroke="#1f2933" stroke-width="1.5"/>
+
+  <!-- Rutas -->
+  <line x1="30" y1="535" x2="1075" y2="535" stroke="#d9e2ec" stroke-width="1.5"/>
+  <text class="h" x="30" y="560">Rutas HTTP del Arduino</text>
+  <text class="cf" x="30" y="582">GET /leds?azul=1&amp;rojo=0&amp;verde=0&amp;amarillo=1   →   {"azul":1,"rojo":0,"verde":0,"amarillo":1}</text>
+  <text class="cf" x="30" y="602">GET /estado   ·   GET /apagar   ·   GET /  (página con botones para probar desde el navegador)</text>
+</svg>

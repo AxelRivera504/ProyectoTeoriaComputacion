@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .titulo{font-size:22px;font-weight:700;fill:#1f2933}
+      .sub{font-size:13px;fill:#52606d}
+      .h{font-size:14px;font-weight:700;fill:#1f2933}
+      .s{font-size:12px;fill:#3e4c59}
+      .e{font-size:11px;fill:#52606d}
+      .p{font-family:Consolas,'Courier New',monospace;font-size:13px;font-weight:700;fill:#1f2933}
+      .borne{fill:#ffffff;stroke:#3e4c59;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <rect width="1100" height="640" fill="#ffffff"/>
+
+  <text class="titulo" x="30" y="40">Circuito: Arduino → módulo de relés → focos</text>
+  <text class="sub" x="30" y="62">Los colores de las líneas son los colores reales de los cables.</text>
+
+  <text class="h" x="40" y="108">Lado de control (5 V)</text>
+  <line x1="40" y1="116" x2="560" y2="116" stroke="#00878f" stroke-width="2"/>
+  <text class="h" x="600" y="108">Lado de potencia (voltaje de los focos)</text>
+  <line x1="600" y1="116" x2="1075" y2="116" stroke="#d9480f" stroke-width="2"/>
+
+  <!-- Arduino -->
+  <rect x="40" y="135" width="190" height="405" rx="10" fill="#e6f4f5" stroke="#00878f" stroke-width="2"/>
+  <text class="h" x="135" y="165" text-anchor="middle">Arduino</text>
+  <text class="h" x="135" y="183" text-anchor="middle">UNO R4 WiFi</text>
+  <text class="e" x="135" y="201" text-anchor="middle">control_leds.ino</text>
+  <text class="p" x="218" y="234" text-anchor="end">5V</text>
+  <text class="p" x="218" y="274" text-anchor="end">GND</text>
+  <text class="p" x="218" y="334" text-anchor="end">A0</text>
+  <text class="p" x="218" y="384" text-anchor="end">A1</text>
+  <text class="p" x="218" y="434" text-anchor="end">A2</text>
+  <text class="p" x="218" y="484" text-anchor="end">A3</text>
+  <text class="s" x="135" y="515" text-anchor="middle">USB-C → PC</text>
+  <text class="e" x="135" y="531" text-anchor="middle">programa y alimentación</text>
+
+  <!-- Cables de control -->
+  <line x1="235" y1="230" x2="375" y2="230" stroke="#d62828" stroke-width="4"/>
+  <line x1="235" y1="270" x2="375" y2="270" stroke="#1f2933" stroke-width="4"/>
+  <line x1="235" y1="330" x2="375" y2="330" stroke="#e0a800" stroke-width="4"/>
+  <line x1="235" y1="380" x2="375" y2="380" stroke="#2a9d4b" stroke-width="4"/>
+  <line x1="235" y1="430" x2="375" y2="430" stroke="#7b2cbf" stroke-width="4"/>
+  <line x1="235" y1="480" x2="375" y2="480" stroke="#1e6fd9" stroke-width="4"/>
+  <text class="e" x="305" y="222" text-anchor="middle">cable rojo</text>
+  <text class="e" x="305" y="262" text-anchor="middle">cable negro</text>
+  <text class="e" x="305" y="322" text-anchor="middle">cable amarillo</text>
+  <text class="e" x="305" y="372" text-anchor="middle">cable verde</text>
+  <text class="e" x="305" y="422" text-anchor="middle">cable morado</text>
+  <text class="e" x="305" y="472" text-anchor="middle">cable azul</text>
+
+  <!-- Módulo de relés -->
+  <rect x="380" y="135" width="210" height="405" rx="10" fill="#eef3fb" stroke="#2f5f9e" stroke-width="2"/>
+  <text class="h" x="485" y="165" text-anchor="middle">Módulo de relés</text>
+  <text class="e" x="485" y="183" text-anchor="middle">4 de 8 canales en uso</text>
+  <text class="s" x="392" y="234">VCC</text>
+  <text class="s" x="392" y="274">GND</text>
+  <text class="s" x="392" y="334">IN (foco amarillo)</text>
+  <text class="s" x="392" y="384">IN (foco verde)</text>
+  <text class="s" x="392" y="434">IN (foco rojo)</text>
+  <text class="s" x="392" y="484">IN (foco azul)</text>
+
+  <g fill="#ffffff" stroke="#2f5f9e" stroke-width="1.5">
+    <rect x="528" y="317" width="46" height="26" rx="4"/>
+    <rect x="528" y="367" width="46" height="26" rx="4"/>
+    <rect x="528" y="417" width="46" height="26" rx="4"/>
+    <rect x="528" y="467" width="46" height="26" rx="4"/>
+  </g>
+  <text class="e" x="551" y="334" text-anchor="middle">relé</text>
+  <text class="e" x="551" y="384" text-anchor="middle">relé</text>
+  <text class="e" x="551" y="434" text-anchor="middle">relé</text>
+  <text class="e" x="551" y="484" text-anchor="middle">relé</text>
+  <g stroke="#2f5f9e" stroke-width="1.5" stroke-dasharray="3 3">
+    <line x1="574" y1="330" x2="625" y2="330"/>
+    <line x1="574" y1="380" x2="625" y2="380"/>
+    <line x1="574" y1="430" x2="625" y2="430"/>
+    <line x1="574" y1="480" x2="625" y2="480"/>
+  </g>
+
+  <!-- Fuente de los focos -->
+  <rect x="860" y="135" width="200" height="70" rx="8" fill="#fff4e6" stroke="#d9480f" stroke-width="2"/>
+  <text class="h" x="960" y="162" text-anchor="middle">Fuente de los focos</text>
+  <text class="e" x="960" y="180" text-anchor="middle">voltaje de los focos</text>
+  <text class="e" x="898" y="222">+ / fase</text>
+  <text class="e" x="1022" y="222" text-anchor="end">− / neutro</text>
+
+  <!-- Alimentación común a los COM (cable rojo) -->
+  <polyline points="890,205 890,290 605,290 605,480" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round"/>
+  <text class="e" x="748" y="282" text-anchor="middle">cable rojo (alimentación común de los relés)</text>
+
+  <!-- NO → foco (cable verde) -->
+  <line x1="630" y1="330" x2="784" y2="330" stroke="#2a9d4b" stroke-width="4"/>
+  <line x1="630" y1="380" x2="784" y2="380" stroke="#2a9d4b" stroke-width="4"/>
+  <line x1="630" y1="430" x2="784" y2="430" stroke="#2a9d4b" stroke-width="4"/>
+  <line x1="630" y1="480" x2="784" y2="480" stroke="#2a9d4b" stroke-width="4"/>
+  <text class="e" x="712" y="322" text-anchor="middle">cable verde (uno por foco)</text>
+
+  <!-- Foco → común (cable negro) -->
+  <line x1="816" y1="330" x2="1030" y2="330" stroke="#1f2933" stroke-width="4"/>
+  <line x1="816" y1="380" x2="1030" y2="380" stroke="#1f2933" stroke-width="4"/>
+  <line x1="816" y1="430" x2="1030" y2="430" stroke="#1f2933" stroke-width="4"/>
+  <line x1="816" y1="480" x2="1030" y2="480" stroke="#1f2933" stroke-width="4"/>
+  <line x1="1030" y1="205" x2="1030" y2="480" stroke="#1f2933" stroke-width="4"/>
+  <text class="e" transform="translate(1050,342) rotate(90)" text-anchor="middle">cable negro (común de los focos)</text>
+
+  <!-- Focos -->
+  <g stroke="#1f2933" stroke-width="1.5">
+    <circle cx="800" cy="330" r="16" fill="#e9b10a"/>
+    <circle cx="800" cy="380" r="16" fill="#2a9d4b"/>
+    <circle cx="800" cy="430" r="16" fill="#d62828"/>
+    <circle cx="800" cy="480" r="16" fill="#1e6fd9"/>
+  </g>
+  <text class="s" x="840" y="323">foco amarillo</text>
+  <text class="s" x="840" y="373">foco verde</text>
+  <text class="s" x="840" y="423">foco rojo</text>
+  <text class="s" x="840" y="473">foco azul</text>
+
+  <!-- Bornes (encima de los cables) -->
+  <g class="borne">
+    <circle cx="230" cy="230" r="5"/><circle cx="230" cy="270" r="5"/>
+    <circle cx="230" cy="330" r="5"/><circle cx="230" cy="380" r="5"/>
+    <circle cx="230" cy="430" r="5"/><circle cx="230" cy="480" r="5"/>
+    <circle cx="380" cy="230" r="5"/><circle cx="380" cy="270" r="5"/>
+    <circle cx="380" cy="330" r="5"/><circle cx="380" cy="380" r="5"/>
+    <circle cx="380" cy="430" r="5"/><circle cx="380" cy="480" r="5"/>
+    <circle cx="605" cy="330" r="5"/><circle cx="630" cy="330" r="5"/>
+    <circle cx="605" cy="380" r="5"/><circle cx="630" cy="380" r="5"/>
+    <circle cx="605" cy="430" r="5"/><circle cx="630" cy="430" r="5"/>
+    <circle cx="605" cy="480" r="5"/><circle cx="630" cy="480" r="5"/>
+    <circle cx="890" cy="205" r="5"/><circle cx="1030" cy="205" r="5"/>
+  </g>
+  <text class="e" x="603" y="502" text-anchor="middle">COM</text>
+  <text class="e" x="632" y="502" text-anchor="middle">NO</text>
+
+  <!-- Notas -->
+  <line x1="30" y1="555" x2="1075" y2="555" stroke="#d9e2ec" stroke-width="1.5"/>
+  <text class="s" x="30" y="578">• IN en LOW = relé activado (RELE_ACTIVO_EN_BAJO = true en control_leds.ino). Si los focos funcionan al revés, cambiarlo a false.</text>
+  <text class="s" x="30" y="600">• Al arrancar, el Arduino enciende: azul → rojo → verde → amarillo. Si el orden no coincide, revisar los pines A0–A3.</text>
+  <text class="s" x="30" y="622">• El lado de potencia se dedujo de las fotos: confirmar el voltaje de los focos y no tocar los bornes con el circuito energizado.</text>
+</svg>

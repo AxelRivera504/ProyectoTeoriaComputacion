@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Clave del WiFi del Arduino
+arduino/control_leds/arduino_secrets.h
+
+# Fotos de rostros usadas para entrenar (datos personales)
+scripts/dataset/
